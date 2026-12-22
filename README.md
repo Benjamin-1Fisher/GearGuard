@@ -1,22 +1,26 @@
-# GearGuard Event Command Center
+# GearGuard
 
-A hackathon MVP for a real-time equipment accountability system at large campus events.
+**Event equipment tracking** · React · TypeScript · Vite · Hebrew RTL
 
-## Run locally
+At the end of a campus event, a team needs to know which items are still out and who can retrieve them. This hackathon prototype brings checkouts, returns and recovery tasks into one dashboard.
 
-```bash
-npm install
+![GearGuard dashboard showing event readiness and outstanding equipment](docs/screenshots/overview.png)
+
+## Run the demo
+
+```sh
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open [localhost:5173](http://127.0.0.1:5173). The development command builds the app and launches a Vite preview. The demo starts with [sample data](src/data/gearGuardMock.ts) and saves changes in browser storage.
 
-## Demo flow
+1. Check out an available critical item and mark it as missing during return.
+2. Create a recovery task in [Rescue Mode](src/components/GearGuard/RescueMode.tsx).
+3. Mark the item as returned and check which other items still block closure.
 
-1. Open the dashboard and notice the event is not ready to close.
-2. Check out an available critical item from the warehouse.
-3. Mark an item missing in the Return Ritual.
-4. Open Rescue Mode and create a rescue task.
-5. Return the item as OK.
-6. Return the remaining critical items.
-7. Watch the event become ready to close.
+## What allows the team to close an event?
+
+The dashboard separates a progress score from the final decision. Every critical item in use must be returned or awaiting inspection, and any damaged item blocks closure. The [event controller](src/components/GearGuard/EventCommandCenter.tsx) implements both rules.
+
+[Item types](src/types/gearGuard.ts) · [Checkout](src/components/GearGuard/CheckoutPanel.tsx) · [Returns](src/components/GearGuard/ReturnRitual.tsx) · [Activity log](src/components/GearGuard/ActivityTimeline.tsx)
